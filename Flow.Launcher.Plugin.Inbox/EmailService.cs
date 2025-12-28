@@ -27,7 +27,10 @@ namespace Flow.Launcher.Plugin.Inbox
             {
                 Port = _settings.SmtpPort,
                 Credentials = new NetworkCredential(_settings.SmtpUsername, _settings.SmtpPassword),
-                EnableSsl = _settings.EnableSsl
+                EnableSsl = _settings.EnableSsl,
+                DeliveryMethod = SmtpDeliveryMethod.Network,
+                UseDefaultCredentials = false,
+                Timeout = 30000 // 30 seconds
             });
 
             Email.DefaultSender = sender;
@@ -35,12 +38,18 @@ namespace Flow.Launcher.Plugin.Inbox
             var subject = SubjectProcessor.Process(content);
 
             var email = Email
-                .From(_settings.FromEmail)
+                .From(_settings.FromEmail, "FlowLauncher Inbox")
                 .To(_settings.ToEmail)
                 .Subject(subject)
-                .Body(content); // Plain text for now, could be liquid template if complex
+                .Body(content);
 
-            await email.SendAsync();
+            var response = await email.SendAsync();
+
+            if (!response.Successful)
+            {
+                var errors = string.Join(", ", response.ErrorMessages);
+                throw new Exception($"Failed to send email: {errors}");
+            }
         }
     }
 }
