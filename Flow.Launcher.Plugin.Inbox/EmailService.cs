@@ -32,10 +32,12 @@ namespace Flow.Launcher.Plugin.Inbox
 
             Email.DefaultSender = sender;
 
+            var subject = SubjectProcessor.Process(content);
+
             var email = Email
                 .From(_settings.FromEmail)
                 .To(_settings.ToEmail)
-                .Subject("Inbox Note")
+                .Subject(subject)
                 .Body(content); // Plain text for now, could be liquid template if complex
 
             await email.SendAsync();

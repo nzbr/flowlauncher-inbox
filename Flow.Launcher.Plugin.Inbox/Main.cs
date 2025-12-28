@@ -67,7 +67,8 @@ namespace Flow.Launcher.Plugin.Inbox
                    Title = "Open in default mail client",
                    Action = (context) =>
                    {
-                       var url = $"mailto:{_settings.ToEmail}?subject={Uri.EscapeDataString("Inbox Note")}&body={Uri.EscapeDataString(content)}";
+                       var subject = SubjectProcessor.Process(content);
+                       var url = $"mailto:{_settings.ToEmail}?subject={Uri.EscapeDataString(subject)}&body={Uri.EscapeDataString(content)}";
                        var psi = new ProcessStartInfo
                        {
                            FileName = url,
