@@ -1,0 +1,12 @@
+{
+    "ID": "830ECD690E024B36BA64113ABA94FCD1",
+    "ActionKeyword": "*",
+    "Name": "Inbox",
+    "Description": "Send emails to yourself",
+    "Author": "nzbr",
+    "Version": "1.0.0",
+    "Language": "csharp",
+    "Website": "https://github.com/nzbr/Flow.Launcher.Plugin.Inbox",
+    "IcoPath": "icon.png",
+    "ExecuteFileName": "Flow.Launcher.Plugin.Inbox.dll"
+}
